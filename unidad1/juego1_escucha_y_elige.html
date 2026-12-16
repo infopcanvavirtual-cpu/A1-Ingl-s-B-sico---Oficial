@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escucha y elige · Unidad 1 · Inglés Básico A1 · INFOP Virtual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--d:#143a8f;--m:#1a4fc0;--l:#4b7fe6;--p1:#e6eeff;--p2:#cddcfb;--bd:#d6e2fb;--g:#e6b94a;--gp:#fdf3d3;--gt:#7a5a08;--ok:#2f9e5f;--txt:#22343a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#fafcff;color:var(--txt);font-family:Poppins,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word;word-break:normal;hyphens:none}
+button{font-family:inherit}
+.app{height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(90deg,var(--d),var(--m));color:#fff}
+.top b{font-size:15px;flex:1 1 auto;line-height:1.25}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip.pts{background:var(--g);color:var(--d)}
+.vel{border:2px solid var(--g);background:#fff;color:var(--d);font-weight:800;font-size:13px;border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
+.vel[aria-pressed="true"]{background:var(--g)}
+.prog{height:6px;background:var(--p1)}.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.zona{flex:1 1 auto;overflow-y:auto;padding:clamp(12px,2vw,20px) clamp(14px,3.6vw,40px);display:flex;flex-direction:column}
+.in{margin:auto 0;width:100%;max-width:900px;align-self:center}
+.pill{display:inline-block;background:var(--g);color:var(--d);font-size:12px;font-weight:800;letter-spacing:1.1px;padding:5px 12px;border-radius:999px}
+h1{color:var(--m);font-size:clamp(24px,3.6vw,36px);line-height:1.15;margin:10px 0 6px}
+h2{color:var(--m);font-size:clamp(19px,2.6vw,26px);line-height:1.2;margin:4px 0 10px}
+p{font-size:clamp(14.5px,1.7vw,17px);line-height:1.5;margin:0 0 10px}
+.instr{display:flex;align-items:center;gap:10px;border-radius:12px;padding:5px 12px;margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--d);background:var(--gp);border:2px solid var(--g)}
+.instr .ic{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--g);animation:manito 1.2s ease-in-out infinite}
+@keyframes manito{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-4px)}}
+.tap{position:relative;cursor:pointer;border:2px solid var(--l);box-shadow:0 4px 0 #b9cdf5;background:#fff;color:var(--d);border-radius:14px;font-weight:800;transition:transform .1s,box-shadow .1s,background .2s}
+.tap:active{transform:translateY(3px);box-shadow:0 1px 0 #b9cdf5}
+.tap.mano::after{content:"👆";position:absolute;top:-11px;right:-9px;width:24px;height:24px;border-radius:50%;background:var(--g);font-size:13px;line-height:24px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.2);pointer-events:none}
+.tap:disabled{cursor:default}
+.bien{background:#e3f4ea!important;border-color:var(--ok)!important;box-shadow:0 4px 0 #b6dcc4!important;color:#1d6b3e!important}
+.mal{background:#fbecea!important;border-color:#d97a6c!important;box-shadow:0 4px 0 #efc6bf!important}
+.sel{background:var(--gp)!important;border-color:var(--g)!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;border:2px solid #d3a437;background:linear-gradient(180deg,#f6d98a,var(--g));color:var(--d)}
+.btn.sec{background:#fff;border-color:var(--p2);color:var(--m)}
+.oir{display:inline-flex;align-items:center;gap:10px;font-size:17px;padding:10px 20px 10px 10px;border-radius:999px}
+.oir .ic{width:40px;height:40px;border-radius:50%;background:var(--g);display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.sonando{background:var(--gp)!important;border-color:var(--g)!important}.sonando .ic{animation:late .6s ease-in-out infinite}@keyframes late{50%{transform:scale(1.15)}}
+.fb{min-height:52px;margin-top:14px;font-size:16px;font-weight:700;color:var(--d);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ok{color:var(--ok)}.no{color:#b4533f}
+.pr{display:inline-block;background:var(--gp);color:var(--gt);font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px}
+.izq{font-size:22px}@media (max-width:600px){.izq{font-size:19px}}
+.fin{text-align:center}.estrellas{font-size:42px;letter-spacing:6px;margin:6px 0;color:var(--g)}
+.aviso{display:none;margin:0 0 10px;padding:8px 12px;background:#fff4e5;border:2px solid #f0c27a;border-radius:10px;font-size:14px;color:#6b4a10}
+.portada{text-align:center}.portada .esc{font-size:54px;margin:4px 0 8px}
+@media (max-width:600px){.top b{font-size:13.5px}.chip{font-size:12px;padding:3px 8px}.vel .tx{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="app">
+<div class="top"><b>Juego 1 · Escucha y elige</b><span class="chip" id="ronda">Inicio</span><span class="chip pts" id="pts">✔ 0</span><button type="button" class="vel" id="vel" aria-pressed="false" aria-label="Escuchar despacio">🐢<span class="tx"> Despacio</span></button></div>
+<div class="prog"><i id="barra"></i></div>
+<div class="zona" id="zona"><div class="in" id="in">
+<div class="portada"><span class="pill">PRÁCTICA · TEMAS 1.1 Y 1.2</span><div class="esc" aria-hidden="true">🔊</div><h1>Escucha y elige</h1>
+<div class="aviso" id="aviso" role="status"></div>
+<p>Escucha letras del abecedario, saludos y despedidas. Elige la letra que oíste o lo que significa la frase. Son 10 rondas.</p><p style="font-size:14px;color:#5a6b70">Juego de práctica: no vale puntos. Sirve para repasar antes de la actividad.</p>
+<button type="button" class="btn" id="empezar">▶ Empezar</button></div>
+</div></div></div>
+<script>
+(function(){"use strict";
+
+var ss=window.speechSynthesis,voz=null,lento=false;
+var pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Microsoft Zira","Google UK English Female","Karen","Daniel"];
+function cargar(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^en([-_]|$)/i.test(x.lang)});
+v.sort(function(a,b){var pa=pref.findIndex(function(p){return a.name.indexOf(p)>=0}),pb=pref.findIndex(function(p){return b.name.indexOf(p)>=0});return (pa<0?99:pa)-(pb<0?99:pb)||((b.lang==="en-US")-(a.lang==="en-US"))});voz=v[0]||null}
+if(ss){cargar();if("onvoiceschanged" in ss)ss.onvoiceschanged=cargar}
+function decir(t,b){if(!ss)return;try{ss.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=voz?voz.lang:"en-US";if(voz)u.voice=voz;u.rate=lento?0.6:0.9;
+document.querySelectorAll(".sonando").forEach(function(x){x.classList.remove("sonando")});if(b){b.classList.add("sonando");u.onend=u.onerror=function(){b.classList.remove("sonando")}}ss.speak(u)}catch(e){}}
+function mezcla(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function $(id){return document.getElementById(id)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var vel=$("vel");vel.onclick=function(){lento=!lento;vel.setAttribute("aria-pressed",lento)};
+if(!ss){var av=$("aviso");av.style.display="block";av.textContent="Este navegador no puede leer en voz alta. Te mostraremos el texto para que puedas jugar igual. Para escuchar, usa Chrome, Edge o Safari."}
+var puntos=0,total=0;
+function marcador(r,n){$("ronda").textContent="Ronda "+r+" de "+n;$("pts").textContent="✔ "+puntos;$("barra").style.width=Math.round((r-1)/n*100)+"%"}
+function final(msg){$("barra").style.width="100%";var z=$("in");z.innerHTML="";var f=el("div","fin");var pct=total?puntos/total:0,est=pct>=.9?3:pct>=.6?2:1;
+f.innerHTML='<span class="pill">¡TERMINASTE!</span><div class="estrellas" aria-label="'+est+' de 3 estrellas">'+"★".repeat(est)+'<span style="opacity:.25">'+"★".repeat(3-est)+'</span></div><h1>Acertaste '+puntos+' de '+total+'</h1><p>'+(pct>=.9?"¡Excelente! Ya estás listo para la actividad de la unidad.":pct>=.6?"¡Muy bien! Repasa lo que fallaste y vuelve a intentarlo.":"Sigue practicando: revisa el contenido de la unidad y juega otra vez.")+'</p><p style="font-size:14px;color:#5a6b70">Este juego es de práctica: no vale puntos.</p>';
+var b=el("button","btn","↺ Jugar otra vez");b.type="button";b.onclick=function(){puntos=0;total=0;iniciar()};f.appendChild(b);z.appendChild(f);$("zona").scrollTop=0}
+
+
+var LET=[["A", "éi"], ["B", "bi"], ["C", "si"], ["D", "di"], ["E", "i"], ["F", "ef"], ["G", "yi"], ["H", "éich"], ["I", "ái"], ["J", "yéi"], ["K", "kéi"], ["L", "el"], ["M", "em"], ["N", "en"], ["O", "óu"], ["P", "pi"], ["Q", "kiú"], ["R", "ar"], ["S", "es"], ["T", "ti"], ["U", "iú"], ["V", "vi"], ["W", "dábliu"], ["X", "eks"], ["Y", "uái"], ["Z", "si (con zumbido)"]],FR=[["Good morning", "gud mórnin", "Buenos días"], ["Good afternoon", "gud afternún", "Buenas tardes"], ["Good evening", "gud ívnin", "Buenas noches (al llegar)"], ["Good night", "gud náit", "Buenas noches (al irse o al dormir)"], ["How are you?", "jáu ar iu", "¿Cómo está usted?"], ["Nice to meet you", "náis tu mit iu", "Mucho gusto"], ["Hello", "jelóu", "Hola"], ["What's up?", "uáts ap", "¿Qué tal?"], ["I am fine, thank you", "ái am fáin, zenk iu", "Estoy bien, gracias"], ["Goodbye", "gudbái", "Adiós"], ["Have a nice day", "jav a náis déi", "Que tenga un buen día"], ["See you later", "si iu léiter", "Nos vemos luego"], ["See you tomorrow", "si iu tumórou", "Nos vemos mañana"]],CONF=["A","E","I","G","J"],R=[],k=0;
+function iniciar(){var conf=mezcla(CONF).slice(0,3),otras=mezcla(LET.map(function(x){return x[0]}).filter(function(x){return CONF.indexOf(x)<0})).slice(0,2);
+var ls=mezcla(conf.concat(otras)).map(function(l){return {t:"l",v:l}}),fs=mezcla(FR).slice(0,5).map(function(f){return {t:"f",v:f}});
+R=[];for(var i=0;i<5;i++){R.push(ls[i]);R.push(fs[i])}k=0;ronda()}
+function pron(l){for(var i=0;i<LET.length;i++)if(LET[i][0]===l)return LET[i][1]}
+function ronda(){marcador(k+1,R.length);var r=R[k],z=$("in");z.innerHTML="";
+var esLetra=r.t==="l",dicho=esLetra?r.v:r.v[0];
+z.appendChild(el("span","pill",esLetra?"TEMA 1.1 · EL ABECEDARIO":"TEMA 1.2 · SALUDOS Y DESPEDIDAS"));
+z.appendChild(el("h2",null,esLetra?"Escucha y elige la letra que oíste":"Escucha y elige qué significa"));
+var ins=el("div","instr");ins.innerHTML='<span class="ic">👆</span><span><b>TOCA</b> 🔊 para escuchar. Luego toca tu respuesta.</span>';z.appendChild(ins);
+var o=el("button","tap oir");o.type="button";o.innerHTML='<span class="ic">🔊</span><span>Escuchar</span>';o.onclick=function(){decir(dicho,o)};z.appendChild(o);
+if(!ss){var t=el("p",null);t.innerHTML='Texto: <b lang="en">'+dicho+'</b>';z.appendChild(t)}
+var g=el("div");g.style.cssText="display:grid;grid-template-columns:repeat("+(esLetra?4:2)+",minmax(0,1fr));gap:12px;margin-top:16px";
+var ops;
+if(esLetra){var cerca=r.v==="E"?["I","A","G"]:r.v==="I"?["E","A","Y"]:r.v==="A"?["E","I","H"]:r.v==="G"?["J","Z","C"]:r.v==="J"?["G","K","A"]:mezcla(LET.map(function(x){return x[0]}).filter(function(x){return x!==r.v})).slice(0,3);ops=mezcla([r.v].concat(cerca))}
+else{var usados=[r.v[2]],otros=mezcla(FR.filter(function(f){return f[2]!==r.v[2]})).filter(function(f){if(usados.indexOf(f[2])>=0)return false;usados.push(f[2]);return true}).slice(0,3);ops=mezcla([r.v].concat(otros)).map(function(f){return f[2]})}
+ops.forEach(function(op){var b=el("button","tap mano",op);b.type="button";b.style.cssText=esLetra?"font-size:32px;padding:12px 4px":"font-size:15px;padding:12px 10px;min-height:58px;line-height:1.3";
+b.onclick=function(){resp(b,op,esLetra?r.v:r.v[2],r)};g.appendChild(b)});z.appendChild(g);
+var f=el("div","fb");f.id="fb";f.setAttribute("aria-live","polite");z.appendChild(f);$("zona").scrollTop=0;setTimeout(function(){decir(dicho,o)},350)}
+function resp(b,op,bueno,r){total++;var bs=b.parentNode.querySelectorAll("button");bs.forEach(function(x){x.disabled=true;x.classList.remove("mano");if(x.textContent===bueno)x.classList.add("bien")});
+var f=$("fb"),esLetra=r.t==="l",info=esLetra?'<b lang="en">'+r.v+'</b> <span class="pr">se pronuncia: '+pron(r.v)+'</span>':'<b lang="en">'+r.v[0]+'</b> <span class="pr">'+r.v[1]+'</span> = '+r.v[2];
+if(op===bueno){puntos++;f.innerHTML='<span class="ok">✔ ¡Correcto!</span> '+info}else{b.classList.add("mal");f.innerHTML='<span class="no">✘ No es esa.</span> Era: '+info}
+$("pts").textContent="✔ "+puntos;var s=el("button","btn",k<R.length-1?"Siguiente ›":"Ver resultado ›");s.type="button";s.onclick=function(){k++;if(k<R.length)ronda();else final()};f.appendChild(s);setTimeout(function(){s.scrollIntoView({block:"nearest"})},50)}
+
+$("empezar").onclick=iniciar;
+})();
+</script></body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une las parejas · Unidad 1 · Inglés Básico A1 · INFOP Virtual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--d:#143a8f;--m:#1a4fc0;--l:#4b7fe6;--p1:#e6eeff;--p2:#cddcfb;--bd:#d6e2fb;--g:#e6b94a;--gp:#fdf3d3;--gt:#7a5a08;--ok:#2f9e5f;--txt:#22343a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#fafcff;color:var(--txt);font-family:Poppins,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word;word-break:normal;hyphens:none}
+button{font-family:inherit}
+.app{height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(90deg,var(--d),var(--m));color:#fff}
+.top b{font-size:15px;flex:1 1 auto;line-height:1.25}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip.pts{background:var(--g);color:var(--d)}
+.vel{border:2px solid var(--g);background:#fff;color:var(--d);font-weight:800;font-size:13px;border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
+.vel[aria-pressed="true"]{background:var(--g)}
+.prog{height:6px;background:var(--p1)}.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.zona{flex:1 1 auto;overflow-y:auto;padding:clamp(12px,2vw,20px) clamp(14px,3.6vw,40px);display:flex;flex-direction:column}
+.in{margin:auto 0;width:100%;max-width:900px;align-self:center}
+.pill{display:inline-block;background:var(--g);color:var(--d);font-size:12px;font-weight:800;letter-spacing:1.1px;padding:5px 12px;border-radius:999px}
+h1{color:var(--m);font-size:clamp(24px,3.6vw,36px);line-height:1.15;margin:10px 0 6px}
+h2{color:var(--m);font-size:clamp(19px,2.6vw,26px);line-height:1.2;margin:4px 0 10px}
+p{font-size:clamp(14.5px,1.7vw,17px);line-height:1.5;margin:0 0 10px}
+.instr{display:flex;align-items:center;gap:10px;border-radius:12px;padding:5px 12px;margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--d);background:var(--gp);border:2px solid var(--g)}
+.instr .ic{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--g);animation:manito 1.2s ease-in-out infinite}
+@keyframes manito{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-4px)}}
+.tap{position:relative;cursor:pointer;border:2px solid var(--l);box-shadow:0 4px 0 #b9cdf5;background:#fff;color:var(--d);border-radius:14px;font-weight:800;transition:transform .1s,box-shadow .1s,background .2s}
+.tap:active{transform:translateY(3px);box-shadow:0 1px 0 #b9cdf5}
+.tap.mano::after{content:"👆";position:absolute;top:-11px;right:-9px;width:24px;height:24px;border-radius:50%;background:var(--g);font-size:13px;line-height:24px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.2);pointer-events:none}
+.tap:disabled{cursor:default}
+.bien{background:#e3f4ea!important;border-color:var(--ok)!important;box-shadow:0 4px 0 #b6dcc4!important;color:#1d6b3e!important}
+.mal{background:#fbecea!important;border-color:#d97a6c!important;box-shadow:0 4px 0 #efc6bf!important}
+.sel{background:var(--gp)!important;border-color:var(--g)!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;border:2px solid #d3a437;background:linear-gradient(180deg,#f6d98a,var(--g));color:var(--d)}
+.btn.sec{background:#fff;border-color:var(--p2);color:var(--m)}
+.oir{display:inline-flex;align-items:center;gap:10px;font-size:17px;padding:10px 20px 10px 10px;border-radius:999px}
+.oir .ic{width:40px;height:40px;border-radius:50%;background:var(--g);display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.sonando{background:var(--gp)!important;border-color:var(--g)!important}.sonando .ic{animation:late .6s ease-in-out infinite}@keyframes late{50%{transform:scale(1.15)}}
+.fb{min-height:52px;margin-top:14px;font-size:16px;font-weight:700;color:var(--d);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ok{color:var(--ok)}.no{color:#b4533f}
+.pr{display:inline-block;background:var(--gp);color:var(--gt);font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px}
+.izq{font-size:22px}@media (max-width:600px){.izq{font-size:19px}}
+.fin{text-align:center}.estrellas{font-size:42px;letter-spacing:6px;margin:6px 0;color:var(--g)}
+.aviso{display:none;margin:0 0 10px;padding:8px 12px;background:#fff4e5;border:2px solid #f0c27a;border-radius:10px;font-size:14px;color:#6b4a10}
+.portada{text-align:center}.portada .esc{font-size:54px;margin:4px 0 8px}
+@media (max-width:600px){.top b{font-size:13.5px}.chip{font-size:12px;padding:3px 8px}.vel .tx{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="app">
+<div class="top"><b>Juego 2 · Une las parejas</b><span class="chip" id="ronda">Inicio</span><span class="chip pts" id="pts">✔ 0</span><button type="button" class="vel" id="vel" aria-pressed="false" aria-label="Escuchar despacio">🐢<span class="tx"> Despacio</span></button></div>
+<div class="prog"><i id="barra"></i></div>
+<div class="zona" id="zona"><div class="in" id="in">
+<div class="portada"><span class="pill">PRÁCTICA · TEMAS 1.3 Y 1.4</span><div class="esc" aria-hidden="true">🔢</div><h1>Une las parejas</h1>
+<div class="aviso" id="aviso" role="status"></div>
+<p>Une cada número con su nombre en inglés y cada pronombre con lo que significa. Son 3 rondas.</p><p style="font-size:14px;color:#5a6b70">Juego de práctica: no vale puntos. Sirve para repasar antes de la actividad.</p>
+<button type="button" class="btn" id="empezar">▶ Empezar</button></div>
+</div></div></div>
+<script>
+(function(){"use strict";
+
+var ss=window.speechSynthesis,voz=null,lento=false;
+var pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Microsoft Zira","Google UK English Female","Karen","Daniel"];
+function cargar(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^en([-_]|$)/i.test(x.lang)});
+v.sort(function(a,b){var pa=pref.findIndex(function(p){return a.name.indexOf(p)>=0}),pb=pref.findIndex(function(p){return b.name.indexOf(p)>=0});return (pa<0?99:pa)-(pb<0?99:pb)||((b.lang==="en-US")-(a.lang==="en-US"))});voz=v[0]||null}
+if(ss){cargar();if("onvoiceschanged" in ss)ss.onvoiceschanged=cargar}
+function decir(t,b){if(!ss)return;try{ss.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=voz?voz.lang:"en-US";if(voz)u.voice=voz;u.rate=lento?0.6:0.9;
+document.querySelectorAll(".sonando").forEach(function(x){x.classList.remove("sonando")});if(b){b.classList.add("sonando");u.onend=u.onerror=function(){b.classList.remove("sonando")}}ss.speak(u)}catch(e){}}
+function mezcla(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function $(id){return document.getElementById(id)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var vel=$("vel");vel.onclick=function(){lento=!lento;vel.setAttribute("aria-pressed",lento)};
+if(!ss){var av=$("aviso");av.style.display="block";av.textContent="Este navegador no puede leer en voz alta. Te mostraremos el texto para que puedas jugar igual. Para escuchar, usa Chrome, Edge o Safari."}
+var puntos=0,total=0;
+function marcador(r,n){$("ronda").textContent="Ronda "+r+" de "+n;$("pts").textContent="✔ "+puntos;$("barra").style.width=Math.round((r-1)/n*100)+"%"}
+function final(msg){$("barra").style.width="100%";var z=$("in");z.innerHTML="";var f=el("div","fin");var pct=total?puntos/total:0,est=pct>=.9?3:pct>=.6?2:1;
+f.innerHTML='<span class="pill">¡TERMINASTE!</span><div class="estrellas" aria-label="'+est+' de 3 estrellas">'+"★".repeat(est)+'<span style="opacity:.25">'+"★".repeat(3-est)+'</span></div><h1>Acertaste '+puntos+' de '+total+'</h1><p>'+(pct>=.9?"¡Excelente! Ya estás listo para la actividad de la unidad.":pct>=.6?"¡Muy bien! Repasa lo que fallaste y vuelve a intentarlo.":"Sigue practicando: revisa el contenido de la unidad y juega otra vez.")+'</p><p style="font-size:14px;color:#5a6b70">Este juego es de práctica: no vale puntos.</p>';
+var b=el("button","btn","↺ Jugar otra vez");b.type="button";b.onclick=function(){puntos=0;total=0;iniciar()};f.appendChild(b);z.appendChild(f);$("zona").scrollTop=0}
+
+
+var NUM=[[0, "zero"], [1, "one"], [2, "two"], [3, "three"], [4, "four"], [5, "five"], [6, "six"], [7, "seven"], [8, "eight"], [9, "nine"], [10, "ten"], [11, "eleven"], [12, "twelve"], [13, "thirteen"], [14, "fourteen"], [15, "fifteen"], [16, "sixteen"], [17, "seventeen"], [18, "eighteen"], [19, "nineteen"], [20, "twenty"]],PRO=[["I", "Yo"], ["You", "Tú, usted, ustedes"], ["He", "Él"], ["She", "Ella"], ["It", "Eso, ello"], ["We", "Nosotros, nosotras"], ["They", "Ellos, ellas"]],R=[],k=0,selL=null,hechos=0;
+function iniciar(){R=[{t:"TEMA 1.3 · NÚMEROS DEL 0 AL 10",h:"Une cada número con su nombre en inglés",p:mezcla(NUM.slice(0,11)).slice(0,6).map(function(x){return [String(x[0]),x[1],x[1],"en"]})},
+{t:"TEMA 1.3 · NÚMEROS DEL 11 AL 20",h:"Une cada número con su nombre en inglés",p:mezcla(NUM.slice(11)).slice(0,6).map(function(x){return [String(x[0]),x[1],x[1],"en"]})},
+{t:"TEMA 1.4 · PRONOMBRES PERSONALES",h:"Une cada pronombre con lo que significa",p:PRO.map(function(x){return [x[0],x[1],x[0],"es"]})}];k=0;ronda()}
+function ronda(){marcador(k+1,R.length);var r=R[k],z=$("in");z.innerHTML="";selL=null;hechos=0;
+z.appendChild(el("span","pill",r.t));z.appendChild(el("h2",null,r.h));
+var ins=el("div","instr");ins.innerHTML='<span class="ic">👆</span><span><b>TOCA</b> un elemento de la izquierda y luego su pareja de la derecha. Escucharás la palabra en inglés.</span>';z.appendChild(ins);
+var g=el("div");g.style.cssText="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px 16px;margin-top:8px";
+var izq=el("div"),der=el("div");[izq,der].forEach(function(c){c.style.cssText="display:flex;flex-direction:column;gap:8px"});
+mezcla(r.p).forEach(function(p,i){var b=el("button","tap mano",p[0]);b.type="button";b.lang="en";b.dataset.k=p[0];b.className+=" izq";b.style.cssText="padding:5px 6px;min-height:44px";b.onclick=function(){if(b.disabled)return;izq.querySelectorAll(".sel").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");selL=b;decir(p[2])};izq.appendChild(b)});
+mezcla(r.p).forEach(function(p){var b=el("button","tap mano",p[1]);b.type="button";if(p[3]==="en")b.lang="en";b.dataset.k=p[0];b.style.cssText="font-size:16px;padding:5px 10px;min-height:44px;line-height:1.25";b.onclick=function(){par(b,p)};der.appendChild(b)});
+g.appendChild(izq);g.appendChild(der);z.appendChild(g);var f=el("div","fb");f.id="fb";f.setAttribute("aria-live","polite");f.textContent="Empieza tocando un elemento de la izquierda.";z.appendChild(f);$("zona").scrollTop=0}
+function par(b,p){var f=$("fb");if(b.disabled)return;if(!selL){f.innerHTML='Primero toca un elemento de la <b>izquierda</b>.';return}total++;
+if(selL.dataset.k===b.dataset.k){puntos++;hechos++;[selL,b].forEach(function(x){x.classList.remove("sel","mano");x.classList.add("bien");x.disabled=true});decir(p[2]);
+f.innerHTML='<span class="ok">✔ ¡Pareja correcta!</span> <b lang="en">'+(p[3]==="en"?p[1]:p[0])+'</b>'+(p[3]==="en"?' = '+p[0]:' = '+p[1]);selL=null;
+if(hechos===R[k].p.length){var s=el("button","btn",k<R.length-1?"Siguiente ronda ›":"Ver resultado ›");s.type="button";s.onclick=function(){k++;if(k<R.length)ronda();else final()};f.appendChild(s);setTimeout(function(){s.scrollIntoView({block:"nearest"})},50)}}
+else{b.classList.add("mal");setTimeout(function(){b.classList.remove("mal")},700);f.innerHTML='<span class="no">✘ No es su pareja.</span> Intenta con otra.'}
+$("pts").textContent="✔ "+puntos}
+
+$("empezar").onclick=iniciar;
+})();
+</script></body></html>
